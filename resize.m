@@ -28,7 +28,7 @@ for i = 1:length(filenames)
 end
 
 % --- Load landslide points CSV ---
-T = readtable('Landlsides.csv','ReadVariableNames',false);
+T = readtable('Dataset/Landlsides.csv','ReadVariableNames',false);
 lon = double(T.Var9); % Longitude
 lat = double(T.Var10); % Latitude
 valid = ~(isnan(lon) | isnan(lat));
