@@ -1,6 +1,6 @@
 # 🌄 Landslide Susceptibility Mapping Project
 
-This repository contains **MATLAB** scripts to perform landslide susceptibility mapping using deep neural networks on geospatial raster data.
+This repository contains MATLAB scripts and datasets for landslide susceptibility mapping using deep neural networks on geospatial raster data.
 
 ---
 
@@ -8,72 +8,56 @@ This repository contains **MATLAB** scripts to perform landslide susceptibility 
 
 - `resize.m` - Preprocess and resize raw raster TIFF datasets.
 - `resizedmapping.m` - Train neural network and generate susceptibility maps from resized raster features.
+- `Dataset/` - Contains resized TIFF raster files (labeled as original) all scaled to 500×500 resolution and `Landlsides.csv` for landslide locations.
 - `uttarakhand_susceptibility_map_nn_colored.png` - Example output susceptibility map image.
 
 ---
 
 ## 🚀 Getting Started: How to Use This Project
 
-### 1️⃣ Download and Prepare Your Input Data
+### 1️⃣ Dataset Description
 
-You will need the following **raster datasets** (TIFF format) for your study area, for example Uttarakhand:
+The `Dataset/` folder contains the following:
 
-- Elevation
-- Slope
-- Aspect
-- Stream Power Index (SPI)
-- Topographic Wetness Index (TWI)
-- Normalized Difference Vegetation Index (NDVI)
-- Distance to Rivers
-- Soil Type
-
-Additionally, prepare a CSV file containing landslide locations (latitude and longitude).
-
----
+- TIFF files representing various geospatial factors such as Elevation, Slope, Aspect, SPI, TWI, NDVI, Distance to Rivers, Soil Type, etc.
+- **Important:** These TIFF files are **resized versions scaled to 500×500 resolution** but are labeled with the original filenames for convenience.
+- `Landlsides.csv`: CSV file containing landslide point data (latitude and longitude).
 
 ### 2️⃣ Organize Your Data Structure
 
-Place your data as follows before running:
+The dataset is included in the repository, so no external download is needed. Please note the files within `Dataset/` are resized to 500×500 pixels, which reduces size and computation while maintaining spatial patterns.
 
+Folder structure:
 [Project Root]/
-├── Dataset/ ← Place original TIFF raster files here
+├── Dataset/
 │ ├── Uttarakhand_Elevation.tif
 │ ├── Uttarakhand_Slope.tif
-│ └── (etc.)
-├── Landlsides.csv ← Landslide points CSV
+│ ├── Landlsides.csv
+│ └── (other TIFF files at 500×500 resolution)
 ├── resize.m
-└── resizedmapping.m
+├── resizedmapping.m
+└── ...   
 
-
----
 
 ### 3️⃣ Run Preprocessing
 
-Run `resize.m` in MATLAB. This script will:
+Run `resize.m` to further preprocess or adjust data if desired. This script expects TIFF files of size 500×500 in `Dataset/`.
 
-- Resize all TIFF rasters inside `Dataset/` to a standard dimension (default: 500×500).
-- Create a new folder `resized_Dataset/` with resized raster TIFF files.
-- Extract raster feature values for landslide points and save to `landslide_features.csv`.
-
----
-
-### 4️⃣ Train Model and Generate Map
+### 4️⃣ Train Model and Generate Susceptibility Map
 
 Run `resizedmapping.m` in MATLAB. This script will:
 
-- Load the resized raster data and the features CSV.
-- Generate random negative samples from the raster data.
-- Train a deep neural network for landslide susceptibility classification.
-- Create and save a colored susceptibility raster map (`uttarakhand_susceptibility_map_nn_colored.png`).
-- Display accuracy metrics.
+- Load resized TIFF raster data and features.
+- Generate negative samples, train the neural net, and output susceptibility maps.
+- Evaluate model accuracy.
 
 ---
 
-## ⚠️ Important Notes
+## ⚠️ Notes
 
-- **Data NOT included:** Original TIFF raster files and landslide CSV are not included due to size. Download or prepare these datasets before running or use the dataset provided in the google drive link.
-- Make sure to run preprocessing (`resize.m`) **before** training and mapping (`resizedmapping.m`).
-- This framework can be adapted to other regions or geospatial classification tasks with appropriate data.
+- The TIFF data files are resized to 500×500 resolution, labeled as originals.
+- Preprocessing script expects these resized dimensions.
+- Adapt pipeline and dataset accordingly if using other resolutions or datasets.
 
 ---
 
@@ -93,6 +77,10 @@ Feel free to raise issues or submit pull requests. Contact the project owner for
 
 
 Thank you for checking out this repository! 😊
+
+
+
+
 
 
 
