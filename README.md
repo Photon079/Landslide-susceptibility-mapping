@@ -71,7 +71,7 @@ Run `resizedmapping.m` in MATLAB. This script will:
 
 ## ⚠️ Important Notes
 
-- **Data NOT included:** Original TIFF raster files and landslide CSV are not included due to size. Download or prepare these datasets before running.
+- **Data NOT included:** Original TIFF raster files and landslide CSV are not included due to size. Download or prepare these datasets before running or use the dataset provided in the google drive link.
 - Make sure to run preprocessing (`resize.m`) **before** training and mapping (`resizedmapping.m`).
 - This framework can be adapted to other regions or geospatial classification tasks with appropriate data.
 
@@ -90,11 +90,7 @@ Feel free to raise issues or submit pull requests. Contact the project owner for
 
 ---
 
-## 📜 License
 
-*Specify your preferred license here* (e.g., MIT, GPLv3, etc.)
-
----
 
 Thank you for checking out this repository! 😊
 
